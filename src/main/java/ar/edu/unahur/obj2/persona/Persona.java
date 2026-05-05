@@ -27,8 +27,8 @@ public class Persona {
         return jarrasTomadas.stream().mapToDouble(j -> j.getLitros()).sum() * peso > nivelAguante;
     }
     
-    public Boolean leGusta(Marca marca){
-        return switch (nacionalidad.nombre()){
+    public Boolean leGusta(Marca marca){ 
+        return switch (nacionalidad.nombre()){ //ah re
             case "Belgica" -> marca.getGramosLupulo() > 4;
             case "Republica Checa" -> marca.graduacion() > 8;
             default -> Boolean.TRUE; //aleman le gustan todas al igual que cualquier otro

@@ -9,7 +9,7 @@ public class Negra extends Marca {
     }
 
     @Override
-    public Double graduacion(){
+    public Double graduacion(){  // Template Method
         return Double.min(Reglamentacion.getGraduacion(), 2 * gramosLupulo);
     }
 

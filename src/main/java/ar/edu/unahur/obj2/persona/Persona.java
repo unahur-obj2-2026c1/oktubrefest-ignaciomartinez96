@@ -14,7 +14,7 @@ public class Persona {
     private Boolean leGustaLaMusica;
     private Integer nivelAguante;
     private List<Marca> marcasFavoritas;
-    private Pais nacionalidad;
+    private Pais nacionalidad;  // Podria ser una interfaz
 
     public Persona(Double peso, Boolean leGustaLaMusica, Integer nivelAguante,Pais nacionalidad) {
         this.peso = peso;
@@ -82,8 +82,20 @@ public class Persona {
 
     //Falta el 12
 
+    public Boolean esCompatible(Persona otraPersona){
+        List<Marca> marcasUnaPersona = this.jarrasTomadas.stream().map(j -> j.getMarca()).distinct().toList();
+        List<Marca> marcasOtraPersona = otraPersona.jarrasTomadas.stream().map(j -> j.getMarca()).distinct().toList();
+        int igualdadMarcas = marcasUnaPersona.stream().filter(m -> marcasOtraPersona.contains(m)).toList().size();
+        int diferenciaMarcas = marcasUnaPersona.stream().filter(m -> !marcasOtraPersona.contains(m)).toList().size();
+        return igualdadMarcas > diferenciaMarcas;
+    }
+
 
     public boolean personaConMismaNacionalidad(Persona unaPersona){
         return unaPersona.nacionalidad.equals(nacionalidad);
+    }
+
+    public List<Carpa> carpasDondeConsiguioCerveza(){
+        return jarrasTomadas.stream().map(j -> j.getCarpaServida()).distinct().toList();
     }
 }

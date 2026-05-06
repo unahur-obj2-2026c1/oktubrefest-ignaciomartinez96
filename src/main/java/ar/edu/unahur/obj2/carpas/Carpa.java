@@ -1,5 +1,6 @@
 package ar.edu.unahur.obj2.carpas;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import ar.edu.unahur.obj2.marcas.JarraLoca;
@@ -14,7 +15,10 @@ public class Carpa{
     private List<Persona> personas;
 
     public Carpa(Integer capacidadMaxima, Boolean tienenBandaTradicional, Marca soyMarcaPreferida){
-        
+        this.capacidadMaxima = capacidadMaxima;
+        this.tienenBandaTradicional = tienenBandaTradicional;
+        this.soyMarcaPreferida = soyMarcaPreferida;
+        this.personas = new ArrayList<>();
     }
 
     public Integer getCapacidadMaxima() {
@@ -48,7 +52,7 @@ public class Carpa{
 
     public void servirJarra(Double litros, Persona persona){
         if (this.estaEnLaCarpa(persona)){
-            persona.tomarJarra(new JarraLoca(soyMarcaPreferida, litros));
+            persona.tomarJarra(new JarraLoca(soyMarcaPreferida, litros, this));
         }else{
              throw new RuntimeException("No esta en la carpa.");
         }
@@ -68,6 +72,10 @@ public class Carpa{
             return personas.stream().allMatch(p -> p.getNacionalidad().nombre().equals(nacionalidad));
         }
         throw new RuntimeException("No hay personas en la carpa"); 
+    }
+
+    public List<Persona> personasSinCervezaDeEstaCarpa(){
+        return personas.stream().filter(p -> p.carpasDondeConsiguioCerveza().stream().noneMatch(carpa -> carpa.equals(this))).toList();
     }
     
     

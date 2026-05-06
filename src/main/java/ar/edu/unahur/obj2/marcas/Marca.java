@@ -12,7 +12,7 @@ public abstract class Marca {
             this.pais = pais;
         }
 
-        public abstract Double graduacion();
+        public abstract Double graduacion();  // Template Method
 
         public Double getGramosLupulo(){
             return gramosLupulo;

@@ -12,7 +12,7 @@ public class Rubia extends Marca {
     }
 
     @Override
-    public Double graduacion(){
+    public Double graduacion(){  // Template Method
         return graduacionEstaMarca;
     }
     

@@ -9,7 +9,7 @@ public class Roja extends Marca {
     }
 
     @Override
-    public Double graduacion() {
+    public Double graduacion() {  // Template Method
         return Double.min(Reglamentacion.getGraduacion(), 2 * gramosLupulo) * 1.25;
     }
 
